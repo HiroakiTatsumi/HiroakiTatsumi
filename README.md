@@ -3,6 +3,8 @@
 ### TrAIClimb
 サイクリングのトレーニングを分析するサービス。FIT ファイルを解析し、AI がコーチングする。
 
+開発pending
+
 - **Frontend**: Next.js 14 / React 18 / TypeScript / Tailwind CSS / Chart.js / Leaflet
 - **Backend**: Next.js API Routes / Prisma / PostgreSQL / NextAuth (Cognito) / Stripe / Gemini API
 - **Data**: Python（fitparse / pandas）on AWS Lambda
