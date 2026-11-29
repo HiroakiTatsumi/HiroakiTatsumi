@@ -6,6 +6,8 @@ LLMを利用したスポーツトレーニングサポートツール
 
 開発停止中。 
 
+`TypeScript` `Next.js` `Tailwind CSS` `Chart.js` `Leaflet` `react-confetti` `ESLint` `Gemini API` `Clean architecture` `AI driven`
+
 
 ## おやこ便利マップ
 僕は子育て中のエンジニアです。
@@ -30,6 +32,6 @@ LLMを利用したスポーツトレーニングサポートツール
 
 **使っている技術**
 
-`TypeScript` `React` `Vite` `Tailwind CSS` `MapLibre GL` `AWS（S3・CloudFront・CodeBuild）` `GitHub Actions`
+`TypeScript` `React` `Vite` `Tailwind CSS` `MapLibre GL` `AWS（S3・CloudFront・CodeBuild）` `GitHub Actions` `AI SDD`
 
  [Instagram](https://www.instagram.com/oyakobenri/) ・  [𝕏 @oyakobenri](https://x.com/oyakobenri)
