@@ -1,6 +1,6 @@
 ## 🚀 Projects
 
-### 🚴 TrAIClimb
+### TrAIClimb
 サイクリングのトレーニングを分析するサービス。FIT ファイルを解析し、AI がコーチングする。
 
 - **Frontend**: Next.js 14 / React 18 / TypeScript / Tailwind CSS / Chart.js / Leaflet
@@ -8,12 +8,12 @@
 - **Data**: Python（fitparse / pandas）on AWS Lambda
 - **Infra**: AWS（ECS・ALB・RDS・S3・Lambda・SNS）/ CloudFormation / Docker
 
-### 🗾 おやこ便利マップ — [oyakobenri.com](https://oyakobenri.com)
+### おやこ便利マップ — [oyakobenri.com](https://oyakobenri.com)
 自治体のオープンデータを集めた、子連れ向けスポットの地図サイト。
 
 - **Frontend**: React 19 / Vite 7 / TypeScript / Tailwind CSS v4 / MapLibre GL JS（SSR プリレンダリング）
 - **Batch**: Node.js 22 / TypeScript / OpenStreetMap（osmium）/ 国土地理院 API
 - **Infra**: AWS（S3・CloudFront・Route53・CodeBuild）/ GitHub Actions（OIDC）
 
-## 🛠 Tech Stack
+## Tech Stack
 `TypeScript` `React` `Next.js` `Vite` `Tailwind CSS` `Python` `Prisma` `PostgreSQL` `AWS` `Docker` `GitHub Actions`
