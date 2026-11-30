@@ -1,6 +1,6 @@
 ## 🚀 Projects
 
-### TrAIClimb
+### TrAIClimb - [traiclimb.ai](https://traiclimb.ai/)
 サイクリングのトレーニングを分析するサービス。FIT ファイルを解析し、AI がコーチングする。
 
 開発pending
@@ -12,7 +12,7 @@
 
 [技術解説（構成図・設計の工夫）](projects/traiclimb.md)
 
-### おやこ便利マップ — [oyakobenri.com](https://oyakobenri.com)
+### おやこ便利マップ - [oyakobenri.com](https://oyakobenri.com)
 自治体のオープンデータを集めた、子連れ向けスポットの地図サイト。
 
 - **Frontend**: React 19 / Vite 7 / TypeScript / Tailwind CSS v4 / MapLibre GL JS（SSR プリレンダリング）
