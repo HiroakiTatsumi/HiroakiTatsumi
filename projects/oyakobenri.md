@@ -152,6 +152,31 @@ sequenceDiagram
 | GitHub Actions | Issue のラベル・コメントで動く。案 → 実装 → PR → develop へのマージまでを、決まった手順で行う |
 | Claude Code（Actions の中で毎回まっさらに起動） | 案と実装だけを担当。リポジトリのルール（CLAUDE.md）と、依頼用の手順書を読んで動く |
 
+### 実際の画面：依頼してから確認するまで
+
+家族がやるのは「書いて送る」「チェックを付ける」「スクショを見る」の3つだけ。コードも GitHub も開かない。
+それでも、案の相談・実装・テスト・PR までが進み、変更が develop に入る。**ほら、誰でも開発できるでしょう**、という仕組み。
+
+**1. Google フォームに、欲しいことを1行書いて送る**
+
+<img src="images/oyakobenri/request-1-form.png" alt="Google フォームの依頼の画面" width="480">
+
+**2. 数分で、スプレッドシートに Claude の案が届く。よければ「案OK」にチェック**
+
+やること・変わる画面・やらないこと・確かめたいことを、専門用語を使わずに返してくる。
+
+<img src="images/oyakobenri/request-2-plan.png" alt="スプレッドシートに Claude の案が出て、案OK にチェックした画面" width="720">
+
+**3. 実装が終わると、変更の説明とスクショのリンクが届く**
+
+<img src="images/oyakobenri/request-3-done.png" alt="スプレッドシートに変更の説明とスクショのリンクが出た画面" width="480">
+
+**4. スマホと PC のスクショを見て、よければ「承認」にチェック**
+
+直してほしければ一言書いて送るだけで、Claude が直して撮り直す。
+
+<img src="images/oyakobenri/request-4-screens.png" alt="Google ドライブに届いたスマホ幅と PC 幅のスクショ" width="480">
+
 - **家族が触るのはスプレッドシートだけにした**
   GitHub のアカウントも、PR の読み方も要らない。Claude には「専門用語を使わず、見える変化で書く」ことを手順書で決めている。
   依頼の状態は Issue のラベルで持ち、スプレッドシートには平易な言葉に直して出す。
