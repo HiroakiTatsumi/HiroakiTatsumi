@@ -35,6 +35,39 @@ LP は UX と画面の表示の速さにもこだわり、Lighthouse でパフ�
 | インフラ | AWS（S3・CloudFront・CloudFront Functions・Route53・ACM・CodeBuild・SSM Parameter Store） |
 | CI/CD | GitHub Actions（OIDC で AWS に接続）/ Docker |
 
+## アーキテクチャ
+
+**サーバーを持たない、フルスタックの TypeScript のモノレポ。**
+Node.js のデータ処理のバッチ（ETL）と、React の Web フロントエンド（地図の SPA と、自作の静的サイトジェネレーター）でできている。
+実行時の API サーバー・データベースは無く、Node.js が動くのはバッチとビルドのときだけ。
+
+| フォルダ | 役割 | 呼び方 |
+|---|---|---|
+| `batch/` | 自治体のオープンデータ・OSM を取得し、正規化・ジオコーディングして JSON を書き出す（tsx で実行） | データパイプライン（ETL）／バッチアプリケーション |
+| `web/` | React 19 ＋ MapLibre GL JS の地図。Vite でビルド | SPA（シングルページアプリケーション） |
+| `web/scripts/prerender/` | React の `renderToStaticMarkup` で、県・市区町村・スポットなどのページを HTML に書き出す。JSON-LD・sitemap も作る | 自作の静的サイトジェネレーター（SSG） |
+| `shared/` | 型と、表記ゆれをそろえる正規化の処理 | batch と web で共有するライブラリ |
+
+```mermaid
+flowchart LR
+    src[オープンデータ<br/>OSM] --> batch[batch/<br/>取得・正規化・<br/>ジオコーディング]
+    shared[shared/<br/>型・正規化] -.-> batch
+    shared -.-> web
+    batch -- JSON --> s3[(S3<br/>データ用)]
+    s3 --> web[web/<br/>Vite ビルド]
+    web --> spa[地図の SPA]
+    web --> ssg[prerender<br/>静的 HTML・JSON-LD・sitemap]
+    spa --> cdn[S3 + CloudFront]
+    ssg --> cdn
+```
+
+- **型をバッチと画面で共有している**
+  バッチが書き出す JSON の型（`shared/types.ts`）を、画面の側もそのまま読む。データの形を変えたときに、画面の側の直し漏れをビルドの型チェックで見つけられる。
+- **Next.js や Astro を使わず、SSG を自作した**
+  地図は 1 枚の SPA のままにして、検索から来る人向けのページだけを、同じ React の部品からビルドのときに HTML にしている。
+  フレームワークの決まりに合わせずに、ページの種類ごとの title・構造化データ・lastmod（中身が変わったときだけ更新）を細かく決められる。
+  書き出すページは約 7,000（2026年12月時点の sitemap。施設のページ 約 5,700 を含む）。
+
 ## 構成図
 
 ```mermaid
