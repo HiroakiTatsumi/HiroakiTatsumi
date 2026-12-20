@@ -24,5 +24,16 @@
 
 [技術解説（構成図・設計の工夫）](projects/oyakobenri.md)
 
+### あと何ワット - [atonanwatt.com](https://atonanwatt.com/)
+ヒルクライムのレース（富士ヒル・ハルヒル）で、目標のタイムまで「あと何ワット・あと何 kg」かを秒単位で出すタイム予想シミュレーター。
+
+- **Frontend**: TypeScript / Vite（フレームワークなし）/ Vitest / 自作の FIT パーサー
+- **SEO**: Vite の自作プラグイン（head・JSON-LD・sitemap）/ CloudFront Functions
+- **Data**: Python（作者の本番の FIT からコースを作る・使う文字だけのフォントを作る）
+- **Infra**: AWS（S3・CloudFront・CloudFront Functions・WAF・ACM・Route 53・Budgets）/ CloudFormation / GitHub Actions（OIDC）
+- **計測・収益**: Google Analytics 4 / Search Console / Google AdSense（準備中）
+
+[技術解説（構成図・設計の工夫）](projects/atonanwatt.md)
+
 ## Tech Stack
-`TypeScript` `React` `Next.js` `Vite` `Tailwind CSS` `Python` `Prisma` `PostgreSQL` `AWS` `Docker` `GitHub Actions` `Node.js` `MapLibre` `OpenStreetMap` `Claude Code` `Google Apps Script`
+`TypeScript` `React` `Next.js` `Vite` `Tailwind CSS` `Python` `Prisma` `PostgreSQL` `AWS` `Docker` `GitHub Actions` `Node.js` `MapLibre` `OpenStreetMap` `Vitest` `CloudFormation` `Claude Code` `Google Apps Script`
